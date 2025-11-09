@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>dodo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin:0;
+      height:100%;
+      background-color: pink; /* خلفية وردي */
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    .heart {
+      position:absolute;
+      width:30px;
+      height:30px;
+      background-color: rgba(255,105,180,0.7); /* وردي داكن شفاف */
+      transform: rotate(45deg);
+      animation: float 8s linear infinite, fade 4s ease-in-out infinite;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: rgba(255,105,180,0.7);
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -15px;
+      left: 0;
+    }
+    .heart::after {
+      left: 15px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(-200px) rotate(45deg); }
+      100% { transform: translateY(0) rotate(45deg); }
+    }
+    @keyframes fade {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 0.2; }
+    }
+
+    .message {
+      font-size: 64px;
+      text-align: center;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+      white-space: pre-wrap;
+      overflow:hidden;
+      border-right: 2px solid rgba(255,255,255,0.8);
+      padding-right:5px;
+      max-width:90%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hearts -->
+  <div class="heart" style="left:5%; animation-delay:0s;"></div>
+  <div class="heart" style="left:15%; animation-delay:1s;"></div>
+  <div class="heart" style="left:25%; animation-delay:0.5s;"></div>
+  <div class="heart" style="left:35%; animation-delay:1.5s;"></div>
+  <div class="heart" style="left:45%; animation-delay:0.2s;"></div>
+  <div class="heart" style="left:55%; animation-delay:1.2s;"></div>
+  <div class="heart" style="left:65%; animation-delay:0.7s;"></div>
+  <div class="heart" style="left:75%; animation-delay:1.8s;"></div>
+  <div class="heart" style="left:85%; animation-delay:0.3s;"></div>
+  <div class="heart" style="left:95%; animation-delay:1s;"></div>
+
+  <div class="message" id="message"></div>
+
+  <script>
+    const messageEl = document.getElementById('message');
+    const text = `you are the sweetiest and prtiest girl i ever met `; // غيري النص هنا للنص اللي تحبيه
+
+    function typeText(text, el, speed = 50){
+      el.textContent = '';
+      let i = 0;
+      const interval = setInterval(()=>{
+        el.textContent += text.charAt(i);
+        i++;
+        if(i >= text.length){
+          clearInterval(interval);
+          el.style.borderRight = 'none';
+        }
+      }, speed);
+    }
+
+    setTimeout(()=>{
+      typeText(text, messageEl, 60);
+    }, 2000); // يظهر بعد ثانيتين
+  </script>
+</body>
+</html>
